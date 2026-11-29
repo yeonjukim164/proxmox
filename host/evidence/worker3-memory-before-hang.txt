@@ -1,0 +1,4 @@
+$ curl -s -G http://192.168.0.32:30090/api/v1/query_range --data-urlencode 'query=node_memory_MemAvailable_bytes{instance="192.168.0.34:9100"}' --data-urlencode start=2026-11-28T07:30:00Z --data-urlencode end=2026-11-28T07:46:00Z --data-urlencode step=120 | (GiB 로 바꿔 시각별로 출력)
+07:30Z=2.42GiB 07:32Z=2.42GiB 07:34Z=2.41GiB 07:36Z=2.42GiB 07:38Z=2.44GiB 07:40Z=2.41GiB 07:42Z=2.41GiB 07:44Z=2.41GiB
+$ curl -s -G http://192.168.0.32:30090/api/v1/query_range --data-urlencode 'query=container_memory_working_set_bytes{namespace="llm",pod="ollama-85666b4b69-jmdnl",container="ollama"}' --data-urlencode start=2026-11-28T07:30:00Z --data-urlencode end=2026-11-28T07:46:00Z --data-urlencode step=120 | (GiB 로 바꿔 시각별로 출력)
+07:30Z=3.82GiB 07:32Z=3.82GiB 07:34Z=3.82GiB 07:36Z=3.82GiB 07:38Z=3.82GiB 07:40Z=3.83GiB 07:42Z=3.83GiB 07:44Z=3.82GiB 07:46Z=3.83GiB

@@ -1,0 +1,4 @@
+# 2026-11-28 16:36 KST 쯤, 사용자가 호스트(pve)의 셸에서 직접 실행한 시험. 채팅에 붙여 준 출력을 그대로 옮김
+root@pve:~# for f in /sys/devices/system/machinecheck/machinecheck*/ignore_ce; do echo 1 > $f; done
+root@pve:~# python3 -c "import time; b=bytearray(300*2**20); t=time.perf_counter(); bytes(b); print(0.3145728/(time.perf_counter()-t), 'GB/s')"
+0.2631563825511589 GB/s

@@ -1,0 +1,10 @@
+$ kubectl -n kubeflow-user-example-com exec -i deploy/dakkabot -- python - < bench/mem_speed.py
+matmul 1500x1500 float32, 1 thread: 1.111s = 6.1 GFLOP/s
+first touch 300MB: 0.05 GB/s (84.3 us per 4K page)
+memcpy resident 300MB #0: 0.15 GB/s
+memcpy resident 300MB #1: 0.16 GB/s
+memcpy resident 300MB #2: 0.18 GB/s
+read resident 300MB #0: 0.17 GB/s
+read resident 300MB #1: 0.18 GB/s
+read resident 300MB #2: 0.19 GB/s
+in-cache read: 2.9 GB/s

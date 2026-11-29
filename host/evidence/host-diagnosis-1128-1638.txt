@@ -1,0 +1,47 @@
+$ uptime
+ 16:38:59 up 8 days, 18:19,  2 users,  load average: 32.72, 35.96, 39.08
+
+$ a=$(cat /sys/devices/system/edac/mc/mc0/ce_count); sleep 10; b=$(cat /sys/devices/system/edac/mc/mc0/ce_count); echo "mc0 의 고친 오류(CE) 10초 동안 $((b - a))건"
+mc0 의 고친 오류(CE) 10초 동안 0건
+
+$ grep . /sys/devices/system/edac/mc/mc*/dimm*/dimm_label /sys/devices/system/edac/mc/mc*/dimm*/dimm_ce_count /sys/devices/system/edac/mc/mc*/ue_count
+/sys/devices/system/edac/mc/mc0/dimm0/dimm_label:CPU_SrcID#0_Ha#0_Chan#0_DIMM#0
+/sys/devices/system/edac/mc/mc0/dimm1/dimm_label:CPU_SrcID#0_Ha#0_Chan#0_DIMM#1
+/sys/devices/system/edac/mc/mc1/dimm3/dimm_label:CPU_SrcID#0_Ha#1_Chan#1_DIMM#0
+/sys/devices/system/edac/mc/mc1/dimm4/dimm_label:CPU_SrcID#0_Ha#1_Chan#1_DIMM#1
+/sys/devices/system/edac/mc/mc0/dimm0/dimm_ce_count:312151782
+/sys/devices/system/edac/mc/mc0/dimm1/dimm_ce_count:185507494
+/sys/devices/system/edac/mc/mc1/dimm3/dimm_ce_count:0
+/sys/devices/system/edac/mc/mc1/dimm4/dimm_ce_count:0
+/sys/devices/system/edac/mc/mc0/ue_count:0
+/sys/devices/system/edac/mc/mc1/ue_count:0
+
+$ dmesg -T | grep -E "Machine check events logged|CE memory read error" | tail -3 | cut -c1-200
+[Sat Nov 28 16:35:58 2026] mce: [Hardware Error]: Machine check events logged
+[Sat Nov 28 16:35:58 2026] mce: [Hardware Error]: Machine check events logged
+[Sat Nov 28 16:35:58 2026] mce: [Hardware Error]: Machine check events logged
+
+$ grep HardwareCorrupted /proc/meminfo
+HardwareCorrupted: 117252 kB
+
+$ lscpu | grep -E "^NUMA node\(s\)"; cat /proc/sys/kernel/numa_balancing /sys/kernel/mm/transparent_hugepage/enabled /sys/module/kvm_intel/parameters/ept /sys/kernel/mm/ksm/run
+NUMA node(s):                            1
+0
+always [madvise] never
+Y
+0
+
+$ free -g | head -3
+               total        used        free      shared  buff/cache   available
+Mem:              62          37          21           0           4          25
+Swap:              7           0           7
+
+$ cat /proc/pressure/memory /proc/pressure/cpu
+some avg10=0.00 avg60=0.00 avg300=0.00 total=14082889
+full avg10=0.00 avg60=0.00 avg300=0.00 total=11013057
+some avg10=38.73 avg60=33.78 avg300=27.40 total=86958499087
+full avg10=0.00 avg60=0.00 avg300=0.00 total=0
+
+$ python3 -c "import time; b=bytearray(300*2**20); t=time.perf_counter(); bytes(b); print(round(0.3145728/(time.perf_counter()-t), 2), \"GB/s\")"
+0.1 GB/s
+

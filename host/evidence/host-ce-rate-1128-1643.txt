@@ -1,0 +1,10 @@
+$ cat /sys/devices/system/machinecheck/machinecheck*/ignore_ce | sort | uniq -c
+     28 0
+
+$ for d in 0 1; do a=$(cat /sys/devices/system/edac/mc/mc0/dimm$d/dimm_ce_count); sleep 10; b=$(cat /sys/devices/system/edac/mc/mc0/dimm$d/dimm_ce_count); echo "mc0 dimm$d: 10초 동안 $((b - a))건"; done
+mc0 dimm0: 10초 동안 4393041건
+mc0 dimm1: 10초 동안 0건
+
+$ a=$(cat /sys/devices/system/edac/mc/mc1/ce_count); sleep 10; b=$(cat /sys/devices/system/edac/mc/mc1/ce_count); echo "mc1: 10초 동안 $((b - a))건"
+mc1: 10초 동안 0건
+

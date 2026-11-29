@@ -1,0 +1,74 @@
+# 2026-11-29 KSM 켬/끔 비교 (tools/ksm_test.sh). 시작할 때 worker-3 CPU 104%, load 10
+pod/ksm-bench created
+pod/ksm-bench condition met
+## KSM 끔(기준)
+=== bench 19:46:08
+load1=11.65 ksm_run=0
+1.49 1.5 1.52 1.52 1.51 GB/s (host 300MB copy x5)
+spawn /usr/bin/true: 947 us
+fdatasync 4K on /tmp (overlay): p50 0.39 ms, p99 0.51 ms
+sleep(50us): 116.8 us
+sleep(1ms): 1077.5 us
+=== bench 19:46:14
+load1=11.76 ksm_run=0
+1.53 1.55 1.53 1.47 1.53 GB/s (host 300MB copy x5)
+spawn /usr/bin/true: 965 us
+fdatasync 4K on /tmp (overlay): p50 0.39 ms, p99 0.48 ms
+sleep(50us): 114.8 us
+sleep(1ms): 1077.1 us
+--- 19:46:20 ksmtuned=inactive run=1 pages_to_scan=1250 sleep_ms=25
+19:46:51 합친 메모리 0MiB(공유 원본 0MiB) 전체훑기=0 ksmd CPU 6% 2MB페이지 45.9GiB 남은메모리 14.1GiB load1=12.88
+19:47:21 합친 메모리 0MiB(공유 원본 0MiB) 전체훑기=0 ksmd CPU 7% 2MB페이지 45.9GiB 남은메모리 14.1GiB load1=12.67
+19:47:51 합친 메모리 0MiB(공유 원본 0MiB) 전체훑기=0 ksmd CPU 6% 2MB페이지 45.9GiB 남은메모리 14.0GiB load1=12.93
+19:48:21 합친 메모리 0MiB(공유 원본 0MiB) 전체훑기=0 ksmd CPU 8% 2MB페이지 45.9GiB 남은메모리 13.9GiB load1=13.00
+19:48:51 합친 메모리 0MiB(공유 원본 0MiB) 전체훑기=0 ksmd CPU 8% 2MB페이지 45.9GiB 남은메모리 13.9GiB load1=13.05
+19:49:21 합친 메모리 0MiB(공유 원본 0MiB) 전체훑기=0 ksmd CPU 7% 2MB페이지 45.9GiB 남은메모리 13.8GiB load1=13.07
+19:50:07 합친 메모리 0MiB(공유 원본 0MiB) 전체훑기=0 ksmd CPU 8% 2MB페이지 45.9GiB 남은메모리 13.7GiB load1=13.81
+19:50:37 합친 메모리 0MiB(공유 원본 0MiB) 전체훑기=0 ksmd CPU 7% 2MB페이지 45.9GiB 남은메모리 13.6GiB load1=14.91
+19:51:07 합친 메모리 93MiB(공유 원본 30MiB) 전체훑기=1 ksmd CPU 19% 2MB페이지 44.7GiB 남은메모리 13.7GiB load1=14.84
+19:51:37 합친 메모리 297MiB(공유 원본 80MiB) 전체훑기=1 ksmd CPU 33% 2MB페이지 41.9GiB 남은메모리 14.0GiB load1=14.69
+19:52:07 합친 메모리 798MiB(공유 원본 480MiB) 전체훑기=1 ksmd CPU 40% 2MB페이지 40.0GiB 남은메모리 14.6GiB load1=13.95
+19:52:37 합친 메모리 1093MiB(공유 원본 743MiB) 전체훑기=1 ksmd CPU 43% 2MB페이지 38.2GiB 남은메모리 14.9GiB load1=13.46
+19:53:07 합친 메모리 1111MiB(공유 원본 759MiB) 전체훑기=1 ksmd CPU 44% 2MB페이지 37.7GiB 남은메모리 14.9GiB load1=13.74
+19:53:37 합친 메모리 1218MiB(공유 원본 861MiB) 전체훑기=1 ksmd CPU 45% 2MB페이지 36.9GiB 남은메모리 15.0GiB load1=13.87
+19:54:24 합친 메모리 1582MiB(공유 원본 1187MiB) 전체훑기=1 ksmd CPU 40% 2MB페이지 34.8GiB 남은메모리 15.4GiB load1=13.48
+19:54:54 합친 메모리 2179MiB(공유 원본 1658MiB) 전체훑기=1 ksmd CPU 42% 2MB페이지 32.2GiB 남은메모리 15.8GiB load1=11.76
+19:55:24 합친 메모리 2895MiB(공유 원본 2017MiB) 전체훑기=1 ksmd CPU 41% 2MB페이지 28.4GiB 남은메모리 16.6GiB load1=12.12
+19:55:54 합친 메모리 3273MiB(공유 원본 2217MiB) 전체훑기=1 ksmd CPU 49% 2MB페이지 26.1GiB 남은메모리 17.0GiB load1=12.48
+19:56:24 합친 메모리 4497MiB(공유 원본 3299MiB) 전체훑기=1 ksmd CPU 39% 2MB페이지 23.5GiB 남은메모리 18.1GiB load1=13.16
+19:56:54 합친 메모리 5067MiB(공유 원본 3751MiB) 전체훑기=1 ksmd CPU 53% 2MB페이지 19.7GiB 남은메모리 18.8GiB load1=13.28
+## KSM 켬(합친 뒤)
+=== bench 19:56:53
+load1=13.28 ksm_run=1
+1.0 1.0 1.01 0.98 1.04 GB/s (host 300MB copy x5)
+spawn /usr/bin/true: 2043 us
+fdatasync 4K on /tmp (overlay): p50 0.43 ms, p99 0.80 ms
+sleep(50us): 120.8 us
+sleep(1ms): 1092.1 us
+=== bench 19:57:01
+load1=13.50 ksm_run=1
+0.99 1.01 1.0 1.0 0.94 GB/s (host 300MB copy x5)
+spawn /usr/bin/true: 2013 us
+fdatasync 4K on /tmp (overlay): p50 0.43 ms, p99 0.61 ms
+sleep(50us): 122.1 us
+sleep(1ms): 1080.6 us
+## 되돌림
+--- 19:57:48 되돌림: run=0 sharing=0 pages_to_scan=100 sleep_ms=20 ksmtuned=active 2MB페이지 16.3GiB
+## KSM 끔(되돌린 뒤)
+=== bench 19:57:48
+load1=14.39 ksm_run=0
+1.07 1.16 1.19 1.18 1.15 GB/s (host 300MB copy x5)
+spawn /usr/bin/true: 1924 us
+fdatasync 4K on /tmp (overlay): p50 0.44 ms, p99 0.68 ms
+sleep(50us): 121.1 us
+sleep(1ms): 1091.7 us
+=== bench 19:57:56
+load1=14.20 ksm_run=0
+1.16 1.12 1.18 1.13 1.19 GB/s (host 300MB copy x5)
+spawn /usr/bin/true: 1088 us
+fdatasync 4K on /tmp (overlay): p50 0.40 ms, p99 0.60 ms
+sleep(50us): 115.2 us
+sleep(1ms): 1079.8 us
+19:58:33 합친 메모리 0MiB(공유 원본 0MiB) 전체훑기=0 ksmd CPU 0% 2MB페이지 16.4GiB 남은메모리 14.8GiB load1=10.80
+19:59:03 합친 메모리 0MiB(공유 원본 0MiB) 전체훑기=0 ksmd CPU 0% 2MB페이지 16.4GiB 남은메모리 14.9GiB load1=6.63
+pod "ksm-bench" deleted

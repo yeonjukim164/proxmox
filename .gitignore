@@ -46,3 +46,7 @@ tfplan
 # 암호화 state 는 state/*.state.json 으로 커밋, 백업/잠금 파일은 제외
 state/*.backup
 state/.*.lock.info
+
+# 호스트 기록 가운데 공개하지 않는 것: 사진과 그 위에 그린 그림, 보안 설정의 자세한 내용, 정리하기 전의 원본
+host/images/
+host/private/
