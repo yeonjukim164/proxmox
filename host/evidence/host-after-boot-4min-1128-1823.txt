@@ -1,0 +1,22 @@
+$ uptime
+ 18:23:10 up 5 min,  2 users,  load average: 3.95, 2.66, 1.20
+
+$ grep -H . /sys/devices/system/edac/mc/mc*/dimm*/dimm_ce_count /sys/devices/system/edac/mc/mc*/ue_count
+/sys/devices/system/edac/mc/mc0/dimm0/dimm_ce_count:0
+/sys/devices/system/edac/mc/mc0/dimm1/dimm_ce_count:0
+/sys/devices/system/edac/mc/mc1/dimm3/dimm_ce_count:0
+/sys/devices/system/edac/mc/mc1/dimm4/dimm_ce_count:0
+/sys/devices/system/edac/mc/mc0/ue_count:0
+/sys/devices/system/edac/mc/mc1/ue_count:0
+
+$ a=$(cat /sys/devices/system/edac/mc/mc*/ce_count | paste -sd+ | bc); sleep 10; b=$(cat /sys/devices/system/edac/mc/mc*/ce_count | paste -sd+ | bc); echo "10초 동안 늘어난 CE: $((b - a))"
+10초 동안 늘어난 CE: 0
+
+$ dmesg -T | grep -ciE "Machine check events logged|CE memory read error|soft lockup"
+0
+
+$ for i in 1 2 3; do python3 -c "import time; b=bytearray(300*2**20); t=time.perf_counter(); bytes(b); print(round(0.3145728/(time.perf_counter()-t), 2), \"GB/s\")"; done
+1.34 GB/s
+1.28 GB/s
+1.28 GB/s
+

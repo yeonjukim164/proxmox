@@ -3,13 +3,19 @@
 OpenTofu + [`bpg/proxmox`](https://github.com/bpg/terraform-provider-proxmox) provider로 Proxmox VE 9 홈랩을 관리합니다.
 변경 사항은 GitHub Actions(GitHub 제공 무료 runner)에서 `plan` / `apply` 되고, state 는 암호화되어 이 저장소에 커밋됩니다.
 
+> **2026-11-29:** MLOps 스터디를 마치고 클러스터를 지웠습니다. 지금 `main` 의 `template/`, `k8s/` 에는 리소스가 없고,
+> 스터디 때의 노드와 템플릿 정의, 그때의 state 는 `mlops` 브랜치에 있습니다. 다시 만드는 방법은 `AGENTS.md` 에 있습니다.
+
 ```
 .
+├── AGENTS.md                    # 사람과 에이전트가 지키는 공통 수칙 (CLAUDE.md 가 불러옴)
+├── CLAUDE.md                    # Claude Code 진입점 (@AGENTS.md)
 ├── .github/workflows/tofu.yml   # PR: plan  /  main merge: apply + state 커밋  /  수동 실행
 ├── template/                    # Ubuntu 26.04 LTS 클라우드 이미지 템플릿 (VMID 5000)
 ├── k8s/                         # Kubernetes 노드 VM (템플릿 full clone, VMID 100~103)
 ├── snippets/                    # cloud-init snippet (노드에 수동 업로드)
-└── state/                       # 암호화된 tofu state (CI 가 관리, 직접 수정 금지)
+├── state/                       # 암호화된 tofu state (CI 가 관리, 직접 수정 금지)
+└── host/                        # Proxmox 호스트 운영 기록과 트러블슈팅 목록
 ```
 
 ```

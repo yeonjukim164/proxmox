@@ -1,0 +1,9 @@
+$ timeout 150 qm stop 103
+VM quit/powerdown failed - terminating now with SIGTERM
+VM still running - terminating now with SIGKILL
+
+$ qm status 103
+status: stopped
+
+$ qm status 103 | grep -q stopped && qm start 103; sleep 3; qm status 103
+generating cloud-init ISO

@@ -1,0 +1,20 @@
+$ dmesg -T | grep -E "soft lockup" | head -2; dmesg -T | grep -E "soft lockup" | tail -2
+[Sat Nov 28 16:45:43 2026] watchdog: BUG: soft lockup - CPU#19 stuck for 26s! [CPU 17/KVM:1680]
+[Sat Nov 28 16:46:11 2026] watchdog: BUG: soft lockup - CPU#19 stuck for 52s! [CPU 17/KVM:1680]
+[Sat Nov 28 16:57:07 2026] watchdog: BUG: soft lockup - CPU#19 stuck for 663s! [CPU 17/KVM:1680]
+[Sat Nov 28 16:57:35 2026] watchdog: BUG: soft lockup - CPU#19 stuck for 689s! [CPU 17/KVM:1680]
+
+$ ps -o pid,args -p 1680 2>/dev/null; grep -l "vmid\|-id 103" /proc/1680/cmdline 2>/dev/null; tr "\0" " " < /proc/$(awk "/^Tgid/{print \$2}" /proc/1680/status)/cmdline | grep -oE "\-id [0-9]+|-name [^ ,]+" | head -2
+    PID COMMAND
+-id 103
+-name k8s-worker-3
+
+$ qm status 103
+status: running
+
+$ qm reset 103
+VM 103 qmp command 'system_reset' failed - got timeout
+
+$ sleep 5; qm status 103
+status: running
+

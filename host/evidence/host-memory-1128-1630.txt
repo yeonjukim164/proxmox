@@ -1,0 +1,25 @@
+$ dmidecode -t memory (설치된 모듈만)
+
+$ grep . /sys/devices/system/edac/mc/mc*/dimm*/dimm_label /sys/devices/system/edac/mc/mc*/dimm*/dimm_ce_count
+/sys/devices/system/edac/mc/mc0/dimm0/dimm_label:CPU_SrcID#0_Ha#0_Chan#0_DIMM#0
+/sys/devices/system/edac/mc/mc0/dimm1/dimm_label:CPU_SrcID#0_Ha#0_Chan#0_DIMM#1
+/sys/devices/system/edac/mc/mc1/dimm3/dimm_label:CPU_SrcID#0_Ha#1_Chan#1_DIMM#0
+/sys/devices/system/edac/mc/mc1/dimm4/dimm_label:CPU_SrcID#0_Ha#1_Chan#1_DIMM#1
+/sys/devices/system/edac/mc/mc0/dimm0/dimm_ce_count:171339646
+/sys/devices/system/edac/mc/mc0/dimm1/dimm_ce_count:185491110
+/sys/devices/system/edac/mc/mc1/dimm3/dimm_ce_count:0
+/sys/devices/system/edac/mc/mc1/dimm4/dimm_ce_count:0
+
+$ python3 memspeed (호스트에서 300MB 를 복사하는 속도)
+copy 300MB #0: 0.22 GB/s
+copy 300MB #1: 0.21 GB/s
+copy 300MB #2: 0.22 GB/s
+$ dmidecode -t 17 | grep -E "^\s+(Locator|Bank Locator|Size|Part Number|Serial Number|Speed):"
+ Size: 16 GB Locator: DIMM_A1 Bank Locator: NODE 1 Speed: 2133 MT/s Part Number: 36ASF2G72PZ-2G1A2 
+ Size: No Module Installed Locator: NO DIMM Bank Locator: NO DIMM Size: No Module Installed Locator: NO DIMM
+ Bank Locator: NO DIMM Size: 16 GB Locator: DIMM_D1 Bank Locator: NODE 2 Speed: 2133 MT/s
+ Part Number: 36ASF2G72PZ-2G1A2 
+
+$ dmidecode -t 2 | grep -E "Manufacturer|Product Name"
+	Manufacturer:  
+	Product Name: X99-D8

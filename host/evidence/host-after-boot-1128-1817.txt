@@ -1,0 +1,49 @@
+$ uptime; date
+ 18:17:59 up 0 min,  1 user,  load average: 1.76, 0.39, 0.13
+Sat Nov 28 06:17:59 PM KST 2026
+
+$ timedatectl | grep -E "Local time|RTC time|synchronized|NTP service"
+               Local time: Sat 2026-11-28 18:17:59 KST
+                 RTC time: Sat 2026-11-28 09:17:59
+System clock synchronized: yes
+              NTP service: active
+
+$ chronyc tracking 2>/dev/null | grep -E "Reference ID|System time|Leap status"
+Reference ID    : 0327B041 (ec2-3-39-176-65.ap-northeast-2.compute.amazonaws.com)
+System time     : 0.000000460 seconds fast of NTP time
+Leap status     : Normal
+
+$ grep -H . /sys/devices/system/edac/mc/mc*/dimm*/dimm_label /sys/devices/system/edac/mc/mc*/dimm*/dimm_ce_count /sys/devices/system/edac/mc/mc*/ue_count
+/sys/devices/system/edac/mc/mc0/dimm0/dimm_label:CPU_SrcID#0_Ha#0_Chan#0_DIMM#0
+/sys/devices/system/edac/mc/mc0/dimm1/dimm_label:CPU_SrcID#0_Ha#0_Chan#0_DIMM#1
+/sys/devices/system/edac/mc/mc1/dimm3/dimm_label:CPU_SrcID#0_Ha#1_Chan#1_DIMM#0
+/sys/devices/system/edac/mc/mc1/dimm4/dimm_label:CPU_SrcID#0_Ha#1_Chan#1_DIMM#1
+/sys/devices/system/edac/mc/mc0/dimm0/dimm_ce_count:0
+/sys/devices/system/edac/mc/mc0/dimm1/dimm_ce_count:0
+/sys/devices/system/edac/mc/mc1/dimm3/dimm_ce_count:0
+/sys/devices/system/edac/mc/mc1/dimm4/dimm_ce_count:0
+/sys/devices/system/edac/mc/mc0/ue_count:0
+/sys/devices/system/edac/mc/mc1/ue_count:0
+
+$ a=$(cat /sys/devices/system/edac/mc/mc*/ce_count | paste -sd+ | bc); sleep 10; b=$(cat /sys/devices/system/edac/mc/mc*/ce_count | paste -sd+ | bc); echo "10초 동안 늘어난 CE: $((b - a))"
+10초 동안 늘어난 CE: 0
+
+$ dmesg -T | grep -ciE "Machine check events logged|CE memory read error"; grep HardwareCorrupted /proc/meminfo
+0
+HardwareCorrupted:     0 kB
+
+$ free -g | head -2
+               total        used        free      shared  buff/cache   available
+Mem:              62          12          50           0           0          50
+
+$ python3 -c "import time; b=bytearray(300*2**20); t=time.perf_counter(); bytes(b); print(round(0.3145728/(time.perf_counter()-t), 2), \"GB/s\")"
+1.56 GB/s
+
+$ qm list
+      VMID NAME                 STATUS     MEM(MB)    BOOTDISK(GB) PID       
+       100 k8s-master           running    12288             40.00 1353      
+       101 k8s-worker-1         running    7808             240.00 1416      
+       102 k8s-worker-2         running    7808             240.00 1542      
+       103 k8s-worker-3         running    7808             240.00 1628      
+      5000 ubuntu-26.04         stopped    2048              10.00 0         
+
